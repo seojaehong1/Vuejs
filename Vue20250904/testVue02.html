@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="app">
+        <p>{{myPrice * 1.08}}</p> <!--연산이나 메서드도 사용가능함-->
+        <p v-html="myName"></p>
+        <p>{{myTea.name + myTea.price}}</p>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/vue@2.7.16"></script>
+    <script>
+        new Vue({
+            el: "#app",
+            data:{
+                myPrice: 5000,
+                myName: '<h1>홍길동</h1>',
+                myTea: {name: "아이스티", price: 4000}
+            },
+            methods: {
+                
+            }
+        })
+    </script>
+</body>
+</html>

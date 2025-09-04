@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="app">
+        <p>{{aaa}}</p>
+        <p v-text="aaa"></p>      <!--text는 안에 태그가 있는 것들을 그대로 출력함 태그를 적용시킬려면 v-html을 사용해 -->        
+        <p>{{bbb}}</p>
+        <p v-html="bbb"></p>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/vue@2.7.16"></script>
+    <script>
+        new Vue({
+            el: "#app",
+            data:{
+                aaa: "안녕 뷰~",
+                bbb: "<h1>안녕 뷰~</h1>"
+            },
+            methods: {
+                
+            }
+        })
+    </script>
+</body>
+</html>

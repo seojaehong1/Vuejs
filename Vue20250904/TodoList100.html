@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>TodoList 연습</title>
+  <style>
+    .completed {
+      text-decoration: line-through;
+      color: gray;
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <!-- 입력창 + 추가 버튼 -->
+    <input type="text" v-model="newTask" @keyup.enter="addTask" />
+    <button @click="addTask">추가</button>
+
+    <!-- 필터 버튼 -->
+    <div>
+      <button @click="filter='all'">전체</button>
+      <button @click="filter='active'">미완료</button>
+      <button @click="filter='done'">완료</button>
+    </div>
+
+    <!-- 목록 -->
+    <ul>
+      <li v-for="task in filteredTasks" :key="task.id">
+        <div v-if="editingId !== task.id" @dblclick="startEdit(task)">
+          <input type="checkbox" v-model="task.complete">
+          <span :class="{ completed: task.complete }">
+            {{ task.text }}
+          </span>
+          <button @click="remove(task.id)">삭제</button>
+        </div>
+        <div v-else>
+          <input v-model="draft"
+                 @keyup.enter="saveEdit(task)"
+                 @keyup.esc="cancelEdit"
+                 @blur="saveEdit(task)" />
+        </div>
+      </li>
+    </ul>
+
+    <!-- 하단 정보 -->
+    <p>남은 일: {{ remaining }} 개</p>
+    <button @click="setAll(true)">모두 완료</button>
+    <button @click="setAll(false)">모두 해제</button>
+    <button @click="clearCompleted">완료 항목 일괄 삭제</button>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/vue@2.7.16"></script>
+  <script>
+    new Vue({
+      el: "#app",
+      data:{
+        newTask: '',
+        tasks: [],
+        filter: 'all',
+        editingId: null,
+        draft: ''
+      },
+      computed:{
+        filteredTasks(){
+          if(this.filter === 'all') return this.tasks;
+          if(this.filter === 'active') return this.tasks.filter(t => !t.completed);
+          if(this.filter === 'done') return this.tasks.filter(t => t.completed);
+        },
+        remaining(){
+          return this.tasks.filter(t => !t.completed).length;
+        }
+      },
+      methods:{
+        addTask(){
+          const t = this.newTask.trim();
+          if(t == ''){
+            alert("할 일을 입력하세요!");
+            return;
+          }
+          this.tasks.push({
+            id: Date.now,
+            text: t,
+            completed: false
+          });
+          this.newTask = '';
+        },
+        remove(id){
+          this.tasks = this.tasks.filter(t => t.id !== id);
+        },
+        setAll(done){
+          this.tasks = this.tasks.map(t => ({ ...t, completed: false }));
+        },
+        clearCompleted(){
+          this.tasks = this.tasks.filter(t => );
+        },
+        startEdit(task){
+          this.editingId = /* TODO: 편집 중 ID */;
+          this.draft = /* TODO: 원본 텍스트 */;
+        },
+        saveEdit(task){
+          const t = this.draft.trim();
+          if(t !== '') task.text = t;
+          this.editingId = null;
+        },
+        cancelEdit(){
+          this.editingId = null;
+        }
+      },
+      created(){
+        const raw = localStorage.getItem('todos:v1');
+        if(raw){
+          this.tasks = /* TODO: 저장된 JSON 복원 */;
+        }
+      },
+      watch:{
+        tasks:{
+          deep: true,
+          handler(val){
+            localStorage.setItem('todos:v1', /* TODO: JSON 직렬화 */);
+          }
+        }
+      }
+    })
+  </script>
+</body>
+</html>
