@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        fetch('http://localhost:3001/todos/36c3',
+            {
+                method:'PUT',
+                headers: {'Content-Type': 'application/json; charset=utf-8'},
+                body: JSON.stringify({
+                    id:'37ed',
+                    title: '청소',
+                    completed: false
+                })
+        })
+        .then(res => res.json())
+        .then(data => console.log(data))
+        .catch(e => console.error('에러:', e));
+    </script>
+</body>
+</html>

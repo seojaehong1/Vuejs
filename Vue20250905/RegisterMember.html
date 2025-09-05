@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>회원 등록</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background: #f0f2f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background: #fff;
+      padding: 40px 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .container h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #333;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 6px;
+      color: #555;
+      font-size: 14px;
+    }
+
+    .form-group input {
+      width: 95%;
+      padding: 10px 12px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: #4a90e2;
+      box-shadow: 0 0 5px rgba(74, 144, 226, 0.3);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      background-color: #4a90e2;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .btn:hover {
+      background-color: #357abd;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>회원 등록</h2>
+  <form action="#" method="POST">
+    <div class="form-group">
+      <label for="username">이름</label>
+      <input type="text" id="username" name="username" v-model="newLogin" required>
+    </div>
+    
+    <div class="form-group">
+      <label for="email">이메일</label>
+      <input type="email" id="email" name="email" v-modle="newLogin" required>
+    </div>
+    
+    <div class="form-group">
+      <label for="password">비밀번호</label>
+      <input type="password" id="password" name="password" v-model="newLogin" required>
+    </div>
+
+    <div class="form-group">
+      <label for="confirm-password">비밀번호 확인</label>
+      <input type="password" id="confirm-password" name="confirm-password" v-model="newLogin" required>
+    </div>
+
+    <button type="submit" class="btn">가입하기</button>
+  </form>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/vue@2/dist/vue.js"></script>
+<script>
+  var app = new Vue({
+    el: '.container',
+    data: {
+      newLogin: {
+        username: '',
+        email: '',
+        password: '',
+        confirmPassword: ''
+      }
+    },
+    methods: {
+
+      async btn() {
+        const username = this.username.trim();
+        const email = this.email.trim();
+        const password = this.password.trim();
+        const confirmPassword = this.confirmPassword.trim();
+        if((password !== confirmPassword)){
+          alert("비번을 확인해주세요");
+          return;
+        } else{
+          try{
+            const res = await fetch('http://localhost:3001/login',{
+              method: 'POST',
+              headers: {'Content-Type': 'application/json; charset=utf-8'},
+              body: JSON.stringify({
+                username: username,
+                email: email,
+                password: password
+              })
+            });
+            const newlogin = await res.json();
+            alert("회원가입이 완료되었습니다.");
+            this.newLogin = '';
+        } catch(e){
+            console.error('POST 오류', e);
+        }
+
+        }
+      } }
+  });
+</script>
+</body>
+</html>

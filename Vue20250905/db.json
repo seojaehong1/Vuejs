@@ -1,0 +1,28 @@
+{
+  "todos": [
+    {
+      "id": "7b30",
+      "title": "안녕하세요1234",
+      "completed": true
+    },
+    {
+      "id": "75e7",
+      "title": "사랑합니다",
+      "completed": false
+    }
+  ],
+  "members": [
+    {
+      "id": "1b06",
+      "username": "서재홍",
+      "email": "wtme3@naver.com",
+      "password": "rr@020309"
+    },
+    {
+      "id": "8d96",
+      "username": "서재홍홍",
+      "email": "11@dsfa",
+      "password": "1234"
+    }
+  ]
+}
